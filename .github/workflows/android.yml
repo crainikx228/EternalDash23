@@ -26,13 +26,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
-          
+      - name: Install Android SDK packages
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk --licenses
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: |
@@ -49,3 +47,4 @@ jobs:
         with:
           name: EternalDash23-APK
           path: EternalDash23/app/build/outputs/apk/debug/*.apk
+
